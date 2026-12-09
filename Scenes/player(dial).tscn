@@ -65,3 +65,16 @@ position = Vector2(0, 38)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=885965298]
 shape = SubResource("WorldBoundaryShape2D_konxw")
+
+[node name="TimeSlowingAbilityTimer" type="Timer" parent="." unique_id=488055085]
+wait_time = 5.0
+one_shot = true
+ignore_time_scale = true
+
+[node name="SpeedUpAbilityTimer" type="Timer" parent="." unique_id=1484230443]
+wait_time = 7.0
+one_shot = true
+ignore_time_scale = true
+
+[connection signal="timeout" from="TimeSlowingAbilityTimer" to="." method="_on_time_slowing_ability_timer_timeout"]
+[connection signal="timeout" from="SpeedUpAbilityTimer" to="." method="_on_speed_up_ability_timer_timeout"]
