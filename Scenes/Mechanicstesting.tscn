@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://c8jgicpjv4f0l"]
+
+[ext_resource type="PackedScene" uid="uid://blc7sl0an02jf" path="res://Scenes/player(dial).tscn" id="1_og0h8"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_grbj8"]
+distance = -20.0
+
+[node name="MechanicsTesting" type="Node2D" unique_id=2084877584]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=938525765]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1029746575]
+position = Vector2(2, 42)
+shape = SubResource("WorldBoundaryShape2D_grbj8")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=431943553]
+position = Vector2(-2, 2)
+zoom = Vector2(4.29, 4.29)
+
+[node name="Player(Dial)" parent="." unique_id=1081062516 instance=ExtResource("1_og0h8")]

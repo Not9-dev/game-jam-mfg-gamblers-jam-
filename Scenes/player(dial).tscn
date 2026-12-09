@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://blc7sl0an02jf"]
+
+[ext_resource type="Script" uid="uid://bumrim6utl6it" path="res://Scripts/player(dial).gd" id="1_hxkx0"]
+[ext_resource type="Texture2D" uid="uid://n1pvtjhnnxi8" path="res://Assets/3.0.png" id="2_hxkx0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hxkx0"]
+atlas = ExtResource("2_hxkx0")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h8ufk"]
+atlas = ExtResource("2_hxkx0")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8u0xi"]
+atlas = ExtResource("2_hxkx0")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qgsiq"]
+atlas = ExtResource("2_hxkx0")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fm4c5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hxkx0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h8ufk")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 2.5
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8u0xi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qgsiq")
+}],
+"loop": 1,
+"name": &"Movement",
+"speed": 4.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4au7i"]
+radius = 11.0
+height = 28.0
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_konxw"]
+
+[node name="Player(Dial)" type="CharacterBody2D" unique_id=1081062516]
+script = ExtResource("1_hxkx0")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=795982329]
+sprite_frames = SubResource("SpriteFrames_fm4c5")
+animation = &"Idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1818914958]
+shape = SubResource("CapsuleShape2D_4au7i")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=989437796]
+position = Vector2(0, 38)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=885965298]
+shape = SubResource("WorldBoundaryShape2D_konxw")

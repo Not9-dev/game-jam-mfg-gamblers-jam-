@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://blc7sl0an02jf"]
+
+[ext_resource type="Script" uid="uid://bumrim6utl6it" path="res://Scripts/player(dial).gd" id="1_hxkx0"]
+[ext_resource type="Texture2D" uid="uid://cxfsk7giblei3" path="res://Assets/Movement2.0.png" id="2_hxkx0"]
+
+[sub_resource type="Animation" id="Animation_hxkx0"]
+resource_name = "Idle"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.39),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [2, 3]
+}
+
+[sub_resource type="Animation" id="Animation_h8ufk"]
+resource_name = "Movement"
+length = 0.8333333
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.41),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 1]
+}
+
+[sub_resource type="Animation" id="Animation_8u0xi"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qgsiq"]
+_data = {
+&"Idle": SubResource("Animation_hxkx0"),
+&"Movement": SubResource("Animation_h8ufk"),
+&"RESET": SubResource("Animation_8u0xi")
+}
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4au7i"]
+radius = 11.0
+height = 28.0
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_konxw"]
+
+[node name="Player(Dial)" type="CharacterBody2D" unique_id=1081062516]
+script = ExtResource("1_hxkx0")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2059178388]
+texture = ExtResource("2_hxkx0")
+hframes = 2
+vframes = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Sprite2D" unique_id=1441531882]
+libraries/ = SubResource("AnimationLibrary_qgsiq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1818914958]
+shape = SubResource("CapsuleShape2D_4au7i")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=989437796]
+position = Vector2(0, 38)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=885965298]
+shape = SubResource("WorldBoundaryShape2D_konxw")
