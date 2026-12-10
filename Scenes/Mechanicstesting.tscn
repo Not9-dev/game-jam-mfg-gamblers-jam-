@@ -1,6 +1,11 @@
 [gd_scene format=3 uid="uid://c8jgicpjv4f0l"]
 
 [ext_resource type="PackedScene" uid="uid://blc7sl0an02jf" path="res://Scenes/player(dial).tscn" id="1_og0h8"]
+[ext_resource type="Texture2D" uid="uid://b320qtt3xxmxn" path="res://Assets/Health Bar.png" id="2_veatv"]
+[ext_resource type="Script" uid="uid://mjmfs27okhm0" path="res://Scenes/texture_progress_bar.gd" id="3_0celd"]
+[ext_resource type="Texture2D" uid="uid://ckknd6wqjxlja" path="res://Assets/Extra Health Bar.png" id="4_hrgts"]
+[ext_resource type="Script" uid="uid://ieb35t252dap" path="res://Scenes/texture_progress_bar_2.gd" id="5_35b0p"]
+[ext_resource type="Texture2D" uid="uid://2qjgx5h7vtgr" path="res://Assets/Plus.png" id="6_ilynh"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_grbj8"]
 distance = -20.0
@@ -18,3 +23,38 @@ position = Vector2(-2, 2)
 zoom = Vector2(4.29, 4.29)
 
 [node name="Player(Dial)" parent="." unique_id=1081062516 instance=ExtResource("1_og0h8")]
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=1488004447]
+offset_left = -136.0
+offset_top = -73.0
+offset_right = -99.793106
+offset_bottom = -63.241375
+scale = Vector2(1.1600003, 1.1600003)
+show_percentage = false
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="ProgressBar" unique_id=889919437]
+layout_mode = 0
+offset_left = 1.7241375
+offset_top = -10.344826
+offset_right = 36.206886
+offset_bottom = 21.655174
+value = 100.0
+texture_progress = ExtResource("2_veatv")
+script = ExtResource("3_0celd")
+
+[node name="TextureProgressBar2" type="TextureProgressBar" parent="ProgressBar" unique_id=1849161865]
+visible = false
+layout_mode = 0
+offset_left = 8.6206875
+offset_top = -0.8620688
+offset_right = 40.62069
+offset_bottom = 39.13793
+max_value = 50.0
+value = 50.0
+texture_progress = ExtResource("4_hrgts")
+script = ExtResource("5_35b0p")
+
+[node name="Sprite2D" type="Sprite2D" parent="ProgressBar/TextureProgressBar2" unique_id=1357548210]
+position = Vector2(-3.448275, 15.517235)
+scale = Vector2(0.14978456, 0.14978456)
+texture = ExtResource("6_ilynh")
