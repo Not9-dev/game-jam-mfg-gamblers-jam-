@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://bf0uu71agxqvf"]
+
+[ext_resource type="Shader" uid="uid://rda22b7mqfdk" path="res://Assets/color_band.gdshader" id="1_phpb5"]
+[ext_resource type="Texture2D" uid="uid://bev1ic3pdp22c" path="res://Assets/Strength Bar.png" id="2_g855u"]
+[ext_resource type="Script" uid="uid://clpk78xg6nw57" path="res://Scripts/stregth_bar_actual_use.gd" id="3_trlvb"]
+[ext_resource type="Texture2D" uid="uid://c0wure6f3oxyb" path="res://Assets/Strength Bar Upgrade Sprite.png" id="4_phkn7"]
+[ext_resource type="Script" uid="uid://dq050e33iv64g" path="res://Scripts/animated_sprite_2d.gd" id="5_lkr6j"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fpcxc"]
+shader = ExtResource("1_phpb5")
+shader_parameter/band_color = Color(0.8352941, 0.6745098, 0.54509807, 1)
+shader_parameter/band_thickness = 0.2
+shader_parameter/band_intensity = 1.0
+shader_parameter/speed = 0.4
+shader_parameter/direction = 1
+shader_parameter/offset = 0.0
+shader_parameter/blend_mode = 2
+shader_parameter/edge_softness = 0.1750000083125
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o2itp"]
+atlas = ExtResource("4_phkn7")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fpcxc"]
+atlas = ExtResource("4_phkn7")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u1m5h"]
+atlas = ExtResource("4_phkn7")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1hed7"]
+atlas = ExtResource("4_phkn7")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wejg3"]
+atlas = ExtResource("4_phkn7")
+region = Rect2(0, 64, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_konxw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o2itp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fpcxc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u1m5h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1hed7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wejg3")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 8.0
+}]
+
+[node name="Strength Bar" type="ProgressBar" unique_id=1839451820]
+top_level = true
+offset_left = 95.0
+offset_top = -70.0
+offset_right = 131.0
+offset_bottom = -60.0
+max_value = 50.0
+show_percentage = false
+
+[node name="StregthBarActualUse" type="TextureProgressBar" parent="." unique_id=2119180877]
+material = SubResource("ShaderMaterial_fpcxc")
+layout_mode = 0
+offset_left = 2.0
+offset_top = -10.0
+offset_right = 34.0
+offset_bottom = 22.0
+value = 100.0
+texture_progress = ExtResource("2_g855u")
+script = ExtResource("3_trlvb")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="StregthBarActualUse" unique_id=610360090]
+visible = false
+position = Vector2(18, 17)
+sprite_frames = SubResource("SpriteFrames_konxw")
+script = ExtResource("5_lkr6j")

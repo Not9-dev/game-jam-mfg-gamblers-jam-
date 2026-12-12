@@ -7,8 +7,7 @@ var is_visible=false
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if Input.is_action_just_pressed("Test2"):
-		Global.extra_health_activated=true
+	if Global.extra_health_activated==true:
 		visible=true
 
 	if Global.extra_health_activated==true and Input.is_action_just_pressed("Test"):

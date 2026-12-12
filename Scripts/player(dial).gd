@@ -1,13 +1,14 @@
 extends CharacterBody2D
 
 
-var SPEED = 200
+
 const JUMP_VELOCITY = -400.0
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var time_slowing_timer: Timer = $TimeSlowingAbilityTimer
-
+@onready var panel: Panel = $Panel
 @onready var speed_timer: Timer = $SpeedUpAbilityTimer
+@onready var ability_cooldown: Timer = $AbilityCooldown
 
 
 
@@ -16,14 +17,13 @@ const JUMP_VELOCITY = -400.0
 func _physics_process(delta: float) -> void:
 	
 	
-	if Input.is_action_just_pressed("Speed Up"):
-		speed_timer.start()
-		SPEED*=2
 
-	if Input.is_action_just_pressed("Time Slowing"):
-		time_slowing_timer.start()
-		Engine.time_scale*=0.5
 		
+	if Input.is_action_just_pressed("Menu") and ability_cooldown.is_stopped():
+		panel.visible=true
+
+
+	
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
@@ -55,22 +55,10 @@ func _physics_process(delta: float) -> void:
 		animated_sprite_2d.play("Movement")
 
 	if direction:
-		velocity.x = direction * SPEED
+		velocity.x = direction * Global.SPEED
 
 	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED)
+		velocity.x = move_toward(velocity.x, 0, Global.SPEED)
 
 
 	move_and_slide()
-
-
-
-
-
-
-func _on_speed_up_ability_timer_timeout() -> void:
-	SPEED*=0.5
-
-
-func _on_time_slowing_ability_timer_timeout() -> void:
-	Engine.time_scale*=2

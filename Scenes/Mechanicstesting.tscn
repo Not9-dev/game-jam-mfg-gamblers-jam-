@@ -3,14 +3,10 @@
 [ext_resource type="PackedScene" uid="uid://blc7sl0an02jf" path="res://Scenes/player(dial).tscn" id="1_og0h8"]
 [ext_resource type="Shader" uid="uid://rda22b7mqfdk" path="res://Assets/color_band.gdshader" id="2_1uukd"]
 [ext_resource type="Texture2D" uid="uid://b320qtt3xxmxn" path="res://Assets/Health Bar.png" id="2_veatv"]
-[ext_resource type="Script" uid="uid://mjmfs27okhm0" path="res://Scenes/texture_progress_bar.gd" id="3_0celd"]
+[ext_resource type="Script" uid="uid://mjmfs27okhm0" path="res://Scripts/texture_progress_bar.gd" id="3_0celd"]
 [ext_resource type="Texture2D" uid="uid://ckknd6wqjxlja" path="res://Assets/Extra Health Bar.png" id="4_hrgts"]
-[ext_resource type="Script" uid="uid://ieb35t252dap" path="res://Scenes/texture_progress_bar_2.gd" id="5_35b0p"]
+[ext_resource type="Script" uid="uid://ieb35t252dap" path="res://Scripts/texture_progress_bar_2.gd" id="5_35b0p"]
 [ext_resource type="Texture2D" uid="uid://2qjgx5h7vtgr" path="res://Assets/Plus.png" id="6_ilynh"]
-[ext_resource type="Texture2D" uid="uid://bev1ic3pdp22c" path="res://Assets/Strength Bar.png" id="7_35b0p"]
-[ext_resource type="Script" uid="uid://clpk78xg6nw57" path="res://Scenes/stregth_bar_actual_use.gd" id="8_1uukd"]
-[ext_resource type="Texture2D" uid="uid://c0wure6f3oxyb" path="res://Assets/Strength Bar Upgrade Sprite.png" id="8_ilynh"]
-[ext_resource type="Script" uid="uid://dq050e33iv64g" path="res://Scenes/animated_sprite_2d.gd" id="9_1uukd"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_grbj8"]
 distance = -20.0
@@ -36,60 +32,6 @@ shader_parameter/direction = 0
 shader_parameter/offset = 0.0
 shader_parameter/blend_mode = 2
 shader_parameter/edge_softness = 0.1750000083125
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_fpcxc"]
-shader = ExtResource("2_1uukd")
-shader_parameter/band_color = Color(0.8352941, 0.6745098, 0.54509807, 1)
-shader_parameter/band_thickness = 0.2
-shader_parameter/band_intensity = 1.0
-shader_parameter/speed = 0.4
-shader_parameter/direction = 1
-shader_parameter/offset = 0.0
-shader_parameter/blend_mode = 2
-shader_parameter/edge_softness = 0.1750000083125
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_o2itp"]
-atlas = ExtResource("8_ilynh")
-region = Rect2(0, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_fpcxc"]
-atlas = ExtResource("8_ilynh")
-region = Rect2(32, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_u1m5h"]
-atlas = ExtResource("8_ilynh")
-region = Rect2(0, 32, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_1hed7"]
-atlas = ExtResource("8_ilynh")
-region = Rect2(32, 32, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_wejg3"]
-atlas = ExtResource("8_ilynh")
-region = Rect2(0, 64, 32, 32)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_konxw"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_o2itp")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_fpcxc")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_u1m5h")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_1hed7")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_wejg3")
-}],
-"loop": 0,
-"name": &"default",
-"speed": 8.0
-}]
 
 [node name="MechanicsTesting" type="Node2D" unique_id=2084877584]
 
@@ -142,29 +84,3 @@ script = ExtResource("5_35b0p")
 position = Vector2(-3.448275, 15.517235)
 scale = Vector2(0.14978456, 0.14978456)
 texture = ExtResource("6_ilynh")
-
-[node name="Strength Bar" type="ProgressBar" parent="Player(Dial)" unique_id=1696835457]
-top_level = true
-offset_left = 95.0
-offset_top = -70.0
-offset_right = 131.0
-offset_bottom = -60.0
-max_value = 50.0
-show_percentage = false
-
-[node name="StregthBarActualUse" type="TextureProgressBar" parent="Player(Dial)/Strength Bar" unique_id=1182229430]
-material = SubResource("ShaderMaterial_fpcxc")
-layout_mode = 0
-offset_left = 2.0
-offset_top = -10.0
-offset_right = 34.0
-offset_bottom = 22.0
-value = 100.0
-texture_progress = ExtResource("7_35b0p")
-script = ExtResource("8_1uukd")
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player(Dial)/Strength Bar/StregthBarActualUse" unique_id=1440835703]
-visible = false
-position = Vector2(18, 17)
-sprite_frames = SubResource("SpriteFrames_konxw")
-script = ExtResource("9_1uukd")

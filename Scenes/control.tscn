@@ -1,0 +1,116 @@
+[gd_scene format=3 uid="uid://b6p8h7i4chex0"]
+
+[ext_resource type="Texture2D" uid="uid://b8fa1ktas2uga" path="res://Assets/Menu.png" id="1_1tcje"]
+[ext_resource type="Texture2D" uid="uid://bg0dupgvkbbor" path="res://Assets/Time UI.png" id="2_vxodi"]
+[ext_resource type="Texture2D" uid="uid://dyihqr5i8xvh8" path="res://Assets/TimeUIHover.png" id="3_fx7jt"]
+[ext_resource type="AudioStream" uid="uid://bf11mar2urli6" path="res://SFX/card_draw_1.wav" id="4_fx7jt"]
+[ext_resource type="Texture2D" uid="uid://c7v2vu4gmcpoe" path="res://Assets/SpeedUI.png" id="4_mft5f"]
+[ext_resource type="Script" uid="uid://ci0k4t2ye46uh" path="res://Scenes/time.gd" id="4_qtfct"]
+[ext_resource type="AudioStream" uid="uid://b6f6ved5whetp" path="res://SFX/click_double_off.wav" id="5_mft5f"]
+[ext_resource type="Texture2D" uid="uid://cnbw55mexxqx5" path="res://Assets/SpeedUIHoverReal.png" id="5_qtfct"]
+[ext_resource type="Texture2D" uid="uid://1h2yfqjs2if3" path="res://Assets/HealthUI.png" id="6_0yuog"]
+[ext_resource type="Texture2D" uid="uid://b8wq2qxhn6ibi" path="res://Assets/HealthUIHover.png" id="7_mwcvj"]
+[ext_resource type="Script" uid="uid://dv7vlxtnm6gbp" path="res://Scenes/speed.gd" id="9_qtfct"]
+[ext_resource type="Script" uid="uid://brr8vq8m7ggox" path="res://Scripts/health.gd" id="12_0yuog"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_konxw"]
+texture = ExtResource("1_1tcje")
+
+[node name="Control" type="Control" unique_id=70833553]
+layout_mode = 3
+anchor_right = 0.59900004
+anchor_bottom = 1.008
+offset_right = -0.048034668
+offset_bottom = -0.184021
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="." unique_id=64306047]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.938
+anchor_bottom = 0.99100006
+offset_right = -195.22003
+offset_bottom = -195.12305
+theme_override_styles/panel = SubResource("StyleBoxTexture_konxw")
+
+[node name="Time" type="TextureButton" parent="Panel" unique_id=1735023985]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.55700004
+anchor_top = -0.007
+anchor_right = -0.55700004
+anchor_bottom = -0.007
+offset_left = 307.76404
+offset_top = 0.16400003
+offset_right = 638.76404
+offset_bottom = 190.164
+pivot_offset = Vector2(165.5, 95.37)
+texture_normal = ExtResource("2_vxodi")
+texture_hover = ExtResource("3_fx7jt")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("4_qtfct")
+
+[node name="TimeHover" type="AudioStreamPlayer2D" parent="Panel/Time" unique_id=627215066]
+position = Vector2(172, 83)
+stream = ExtResource("4_fx7jt")
+
+[node name="TimeSelect" type="AudioStreamPlayer2D" parent="Panel/Time" unique_id=961853322]
+position = Vector2(172, 83)
+stream = ExtResource("5_mft5f")
+
+[node name="Speed" type="TextureButton" parent="Panel" unique_id=246974756]
+layout_mode = 0
+offset_left = 56.0
+offset_top = 137.0
+offset_right = 387.0
+offset_bottom = 326.0
+pivot_offset = Vector2(165.5, 95.37)
+texture_normal = ExtResource("4_mft5f")
+texture_hover = ExtResource("5_qtfct")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("9_qtfct")
+
+[node name="SpeedHover" type="AudioStreamPlayer2D" parent="Panel/Speed" unique_id=215594177]
+position = Vector2(175, 86)
+stream = ExtResource("4_fx7jt")
+
+[node name="SpeedSelect" type="AudioStreamPlayer2D" parent="Panel/Speed" unique_id=2068851849]
+position = Vector2(175, 86)
+stream = ExtResource("5_mft5f")
+
+[node name="Health" type="TextureButton" parent="Panel" unique_id=773926325]
+layout_mode = 0
+offset_left = 127.0
+offset_top = 271.0
+offset_right = 316.0
+offset_bottom = 460.0
+pivot_offset = Vector2(97.465, 95.37)
+texture_normal = ExtResource("6_0yuog")
+texture_hover = ExtResource("7_mwcvj")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("12_0yuog")
+
+[node name="HealthHover" type="AudioStreamPlayer2D" parent="Panel/Health" unique_id=798656035]
+position = Vector2(166, 155)
+stream = ExtResource("4_fx7jt")
+
+[node name="HealthSelect" type="AudioStreamPlayer2D" parent="Panel/Health" unique_id=2108335312]
+position = Vector2(166, 155)
+stream = ExtResource("5_mft5f")
+
+[connection signal="button_down" from="Panel/Time" to="Panel/Time" method="_on_button_down"]
+[connection signal="button_up" from="Panel/Time" to="Panel/Time" method="_on_button_up"]
+[connection signal="mouse_entered" from="Panel/Time" to="Panel/Time" method="_on_mouse_entered"]
+[connection signal="pressed" from="Panel/Time" to="Panel/Time" method="_on_pressed"]
+[connection signal="button_down" from="Panel/Speed" to="Panel/Speed" method="_on_button_down"]
+[connection signal="button_up" from="Panel/Speed" to="Panel/Speed" method="_on_button_up"]
+[connection signal="mouse_entered" from="Panel/Speed" to="Panel/Speed" method="_on_mouse_entered"]
+[connection signal="pressed" from="Panel/Speed" to="Panel/Speed" method="_on_pressed"]
+[connection signal="button_down" from="Panel/Health" to="Panel/Health" method="_on_button_down"]
+[connection signal="button_up" from="Panel/Health" to="Panel/Health" method="_on_button_up"]
+[connection signal="mouse_entered" from="Panel/Health" to="Panel/Health" method="_on_mouse_entered"]
+[connection signal="pressed" from="Panel/Health" to="Panel/Health" method="_on_pressed"]
