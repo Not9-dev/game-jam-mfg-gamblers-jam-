@@ -1,0 +1,108 @@
+[gd_scene format=3 uid="uid://dnc4lvobs0sd1"]
+
+[ext_resource type="Texture2D" uid="uid://b8fa1ktas2uga" path="res://Assets/Menu.png" id="1_e0yfc"]
+[ext_resource type="Texture2D" uid="uid://bg0dupgvkbbor" path="res://Assets/Time UI.png" id="2_sp3qo"]
+[ext_resource type="Texture2D" uid="uid://dyihqr5i8xvh8" path="res://Assets/TimeUIHover.png" id="3_sp3qo"]
+[ext_resource type="Texture2D" uid="uid://c7v2vu4gmcpoe" path="res://Assets/SpeedUI.png" id="3_v0uca"]
+[ext_resource type="Script" uid="uid://coq6lu4unnkvb" path="res://time.gd" id="4_johyx"]
+[ext_resource type="Texture2D" uid="uid://caexcn5073ipl" path="res://Assets/strengthUI.png" id="4_ujtu8"]
+[ext_resource type="Texture2D" uid="uid://4mld6qfed44p" path="res://Assets/strengthUIhover.png" id="5_4y6gt"]
+[ext_resource type="AudioStream" uid="uid://b6f6ved5whetp" path="res://SFX/click_double_off.wav" id="5_rmmdv"]
+[ext_resource type="Texture2D" uid="uid://u4nir6lgei5r" path="res://Assets/SpeedUIHover.png" id="5_v0uca"]
+[ext_resource type="AudioStream" uid="uid://bf11mar2urli6" path="res://SFX/card_draw_1.wav" id="6_ynpey"]
+[ext_resource type="Script" uid="uid://d063xa2vh8j1b" path="res://speed.gd" id="7_rmmdv"]
+[ext_resource type="Script" uid="uid://cutmnn46ctp0j" path="res://strength.gd" id="8_ujtu8"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fm4c5"]
+texture = ExtResource("1_e0yfc")
+
+[node name="Control" type="Control" unique_id=1061145493]
+layout_mode = 3
+anchor_right = 0.093
+anchor_bottom = 0.16700001
+offset_right = -0.13600159
+offset_bottom = -0.21600342
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Main" type="Panel" parent="." unique_id=2071103146]
+layout_mode = 0
+offset_right = 69.0
+offset_bottom = 69.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_fm4c5")
+
+[node name="Time" type="TextureButton" parent="Main" unique_id=2071330661]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 7.0
+offset_right = 51.0
+offset_bottom = 23.0
+pivot_offset = Vector2(16, 16)
+texture_normal = ExtResource("2_sp3qo")
+texture_hover = ExtResource("3_sp3qo")
+ignore_texture_size = true
+stretch_mode = 3
+script = ExtResource("4_johyx")
+
+[node name="TimeSelect" type="AudioStreamPlayer2D" parent="Main/Time" unique_id=1547528265]
+stream = ExtResource("5_rmmdv")
+
+[node name="TimeHover" type="AudioStreamPlayer2D" parent="Main/Time" unique_id=219126907]
+stream = ExtResource("6_ynpey")
+
+[node name="Speed" type="TextureButton" parent="Main" unique_id=428451026]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 28.0
+offset_right = 51.0
+offset_bottom = 44.0
+pivot_offset = Vector2(16, 16)
+texture_normal = ExtResource("3_v0uca")
+texture_hover = ExtResource("5_v0uca")
+ignore_texture_size = true
+stretch_mode = 3
+script = ExtResource("7_rmmdv")
+
+[node name="SpeedSelect" type="AudioStreamPlayer2D" parent="Main/Speed" unique_id=1830502583]
+stream = ExtResource("5_rmmdv")
+
+[node name="SpeedHover" type="AudioStreamPlayer2D" parent="Main/Speed" unique_id=96706283]
+position = Vector2(0, -21)
+stream = ExtResource("6_ynpey")
+
+[node name="Strength" type="TextureButton" parent="Main" unique_id=1810237839]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 49.0
+offset_right = 51.0
+offset_bottom = 65.0
+pivot_offset = Vector2(16, 16)
+texture_normal = ExtResource("4_ujtu8")
+texture_hover = ExtResource("5_4y6gt")
+ignore_texture_size = true
+stretch_mode = 3
+script = ExtResource("8_ujtu8")
+
+[node name="StrengthSelect" type="AudioStreamPlayer2D" parent="Main/Strength" unique_id=1174310193]
+stream = ExtResource("5_rmmdv")
+
+[node name="StrengthHover" type="AudioStreamPlayer2D" parent="Main/Strength" unique_id=480835]
+position = Vector2(0, -42)
+stream = ExtResource("6_ynpey")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1911439322]
+position = Vector2(50, 39)
+zoom = Vector2(8.155, 8.155)
+
+[connection signal="button_down" from="Main/Time" to="Main/Time" method="_on_button_down"]
+[connection signal="button_up" from="Main/Time" to="Main/Time" method="_on_button_up"]
+[connection signal="mouse_entered" from="Main/Time" to="Main/Time" method="_on_mouse_entered"]
+[connection signal="pressed" from="Main/Time" to="Main/Time" method="_on_pressed"]
+[connection signal="button_down" from="Main/Speed" to="Main/Speed" method="_on_button_down"]
+[connection signal="button_up" from="Main/Speed" to="Main/Speed" method="_on_button_up"]
+[connection signal="mouse_entered" from="Main/Speed" to="Main/Speed" method="_on_mouse_entered"]
+[connection signal="pressed" from="Main/Speed" to="Main/Speed" method="_on_pressed"]
+[connection signal="button_down" from="Main/Strength" to="Main/Strength" method="_on_button_down"]
+[connection signal="button_up" from="Main/Strength" to="Main/Strength" method="_on_button_up"]
+[connection signal="mouse_entered" from="Main/Strength" to="Main/Strength" method="_on_mouse_entered"]
+[connection signal="pressed" from="Main/Strength" to="Main/Strength" method="_on_pressed"]
