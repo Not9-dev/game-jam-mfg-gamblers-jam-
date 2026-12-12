@@ -19,6 +19,7 @@ func _on_button_up() -> void:
 
 func _on_pressed() -> void:
 	speed_select.play()
+	Global.allowed_to_move=true
 	panel.visible=false
 	ability_cooldown.start()
 	speed_timer.start()

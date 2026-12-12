@@ -59,8 +59,6 @@ animations = [{
 radius = 11.0
 height = 28.0
 
-[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_konxw"]
-
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_konxw"]
 texture = ExtResource("3_2oube")
 
@@ -68,6 +66,7 @@ texture = ExtResource("3_2oube")
 load_path = "res://.godot/imported/HealthUI.png-e76ca11dad8bd22e6a4e4a1467f2c13f.ctex"
 
 [node name="Player(Dial)" type="CharacterBody2D" unique_id=1081062516]
+collision_layer = 3
 script = ExtResource("1_hxkx0")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=795982329]
@@ -76,12 +75,6 @@ animation = &"Idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1818914958]
 shape = SubResource("CapsuleShape2D_4au7i")
-
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=989437796]
-position = Vector2(0, 38)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=885965298]
-shape = SubResource("WorldBoundaryShape2D_konxw")
 
 [node name="TimeSlowingAbilityTimer" type="Timer" parent="." unique_id=488055085]
 wait_time = 5.0
@@ -95,12 +88,11 @@ ignore_time_scale = true
 
 [node name="Panel" type="Panel" parent="." unique_id=1074369534]
 visible = false
-top_level = true
 offset_left = 34.0
 offset_top = -71.00001
 offset_right = 74.0
 offset_bottom = -31.000008
-scale = Vector2(1.3599994, 1.3599994)
+scale = Vector2(2.5464032, 2.5464032)
 theme_override_styles/panel = SubResource("StyleBoxTexture_konxw")
 
 [node name="Time" type="TextureButton" parent="Panel" unique_id=1033973141]

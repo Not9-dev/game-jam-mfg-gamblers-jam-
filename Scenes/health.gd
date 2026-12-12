@@ -18,6 +18,7 @@ func _on_button_up() -> void:
 
 func _on_pressed() -> void:
 	health_select.play()
+	Global.allowed_to_move=true
 	panel.visible=false
 	ability_cooldown.start()
 	Global.extra_health_activated=true

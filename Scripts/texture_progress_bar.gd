@@ -2,6 +2,7 @@ extends TextureProgressBar
 
 @onready var texture_progress_bar_2: TextureProgressBar = $"../../../ProgressBar/TextureProgressBar2"
 
+@onready var timer: Timer = $"../../Timer"
 
 @onready var player_dial_: Node2D = $"../.."
 

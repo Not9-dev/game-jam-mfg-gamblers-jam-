@@ -21,7 +21,7 @@ func _physics_process(delta: float) -> void:
 		
 	if Input.is_action_just_pressed("Menu") and ability_cooldown.is_stopped():
 		panel.visible=true
-
+		Global.allowed_to_move=false
 
 	
 	# Add the gravity.
@@ -32,7 +32,7 @@ func _physics_process(delta: float) -> void:
 
 
 	# Handle jump.
-	if Input.is_action_just_pressed("Jump") and is_on_floor():
+	if Input.is_action_just_pressed("Jump") and is_on_floor() and Global.allowed_to_move==true:
 		velocity.y = JUMP_VELOCITY
 		
 		
@@ -54,7 +54,7 @@ func _physics_process(delta: float) -> void:
 	else:
 		animated_sprite_2d.play("Movement")
 
-	if direction:
+	if direction and Global.allowed_to_move==true:
 		velocity.x = direction * Global.SPEED
 
 	else:
@@ -62,3 +62,7 @@ func _physics_process(delta: float) -> void:
 
 
 	move_and_slide()
+
+
+func _on_area_2d_mouse_entered() -> void:
+	pass # Replace with function body.
