@@ -1,0 +1,182 @@
+[gd_scene format=3 uid="uid://t57tcrfe8dlf"]
+
+[ext_resource type="Texture2D" uid="uid://ber2jnoni6uhd" path="res://Assets/TilesetCompleteVersion.png" id="1_15wb7"]
+[ext_resource type="PackedScene" uid="uid://blc7sl0an02jf" path="res://Scenes/player(dial).tscn" id="2_eoq84"]
+[ext_resource type="Shader" uid="uid://rda22b7mqfdk" path="res://Assets/color_band.gdshader" id="3_yl73a"]
+[ext_resource type="Texture2D" uid="uid://b320qtt3xxmxn" path="res://Assets/Health Bar.png" id="4_xbcdb"]
+[ext_resource type="Script" uid="uid://mjmfs27okhm0" path="res://Scripts/texture_progress_bar.gd" id="5_s77qv"]
+[ext_resource type="Texture2D" uid="uid://ckknd6wqjxlja" path="res://Assets/Extra Health Bar.png" id="6_5hnhx"]
+[ext_resource type="Script" uid="uid://ieb35t252dap" path="res://Scripts/texture_progress_bar_2.gd" id="7_78pok"]
+[ext_resource type="Texture2D" uid="uid://2qjgx5h7vtgr" path="res://Assets/Plus.png" id="8_lvfll"]
+[ext_resource type="AudioStream" uid="uid://dtsvet28pm7u4" path="res://SFX/digital_footstep_snow_1.wav" id="9_jcnlr"]
+[ext_resource type="AudioStream" uid="uid://b2coin1t0i3uc" path="res://SFX/jump_short.wav" id="10_5kfcu"]
+[ext_resource type="PackedScene" uid="uid://citygel7tkov8" path="res://Scenes/killzone.tscn" id="11_yl73a"]
+[ext_resource type="Script" uid="uid://bau8tmffrtny4" path="res://Scenes/killzone.gd" id="12_xbcdb"]
+[ext_resource type="Texture2D" uid="uid://0nam5xeqpgko" path="res://Assets/Spikes.png" id="13_s77qv"]
+[ext_resource type="Script" uid="uid://ciltch2l6nuha" path="res://area_2d.gd" id="14_5hnhx"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_i558w"]
+texture = ExtResource("1_15wb7")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+6:0/0 = 0
+7:0/0 = 0
+7:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+5:1/0 = 0
+6:1/0 = 0
+7:1/0 = 0
+0:2/0 = 0
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+1:2/0 = 0
+1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+2:2/0 = 0
+2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+3:2/0 = 0
+3:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+4:2/0 = 0
+4:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+5:2/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_konxw"]
+tile_size = Vector2i(32, 32)
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_i558w")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cuxq2"]
+shader = ExtResource("3_yl73a")
+shader_parameter/band_color = Color(0.6207455, 0.7718957, 0.59516793, 1)
+shader_parameter/band_thickness = 0.2
+shader_parameter/band_intensity = 1.0
+shader_parameter/speed = 0.39999999478466
+shader_parameter/direction = 0
+shader_parameter/offset = 0.0
+shader_parameter/blend_mode = 2
+shader_parameter/edge_softness = 0.1750000083125
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wvr33"]
+shader = ExtResource("3_yl73a")
+shader_parameter/band_color = Color(0.5813586, 0.72793233, 0.9633159, 1)
+shader_parameter/band_thickness = 0.2
+shader_parameter/band_intensity = 1.0
+shader_parameter/speed = 0.4
+shader_parameter/direction = 0
+shader_parameter/offset = 0.0
+shader_parameter/blend_mode = 2
+shader_parameter/edge_softness = 0.1750000083125
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_s77qv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_konxw"]
+size = Vector2(32.183105, 4.014084)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4au7i"]
+size = Vector2(91, 11)
+
+[node name="Level2" type="Node2D" unique_id=1613260454]
+
+[node name="TileMap" type="TileMap" parent="." unique_id=1232839509]
+tile_set = SubResource("TileSet_konxw")
+format = 2
+layer_0/tile_data = PackedInt32Array(131072, 65536, 2, 131073, 65536, 2, 131074, 65536, 2, 131075, 65536, 2, 131076, 65536, 2, 65541, 65536, 2, 65542, 65536, 2, 65543, 131072, 2, 262154, 65536, 2, 262155, 65536, 2, 262156, 65536, 2, 196609, 0, 2, 196610, 0, 2, 196611, 0, 2, 196612, 0, 2, 196608, 131072, 2, 131078, 131072, 2, 131077, 0, 2, 196613, 0, 2, 131079, 0, 2, 196615, 0, 2, 196614, 0, 2)
+
+[node name="Player(Dial)" parent="." unique_id=1081062516 instance=ExtResource("2_eoq84")]
+position = Vector2(106, 39)
+scale = Vector2(1.5999997, 1.5999997)
+
+[node name="HealthBar" type="ProgressBar" parent="Player(Dial)" unique_id=1299308060]
+offset_left = -190.62505
+offset_top = -106.87503
+offset_right = -154.41815
+offset_bottom = -97.11641
+scale = Vector2(1.1600003, 1.1600003)
+show_percentage = false
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="Player(Dial)/HealthBar" unique_id=1250459179]
+material = SubResource("ShaderMaterial_cuxq2")
+layout_mode = 0
+offset_left = 1.7241375
+offset_top = -10.344826
+offset_right = 36.206886
+offset_bottom = 21.655174
+value = 100.0
+texture_progress = ExtResource("4_xbcdb")
+script = ExtResource("5_s77qv")
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureProgressBar2" type="TextureProgressBar" parent="Player(Dial)/HealthBar" unique_id=1246223335]
+visible = false
+material = SubResource("ShaderMaterial_wvr33")
+layout_mode = 0
+offset_left = 8.6206875
+offset_top = -0.8620688
+offset_right = 40.62069
+offset_bottom = 39.13793
+max_value = 50.0
+value = 50.0
+texture_progress = ExtResource("6_5hnhx")
+script = ExtResource("7_78pok")
+
+[node name="Sprite2D" type="Sprite2D" parent="Player(Dial)/HealthBar/TextureProgressBar2" unique_id=2135445988]
+position = Vector2(-3.448275, 15.517235)
+scale = Vector2(0.14978456, 0.14978456)
+texture = ExtResource("8_lvfll")
+
+[node name="Camera2D" type="Camera2D" parent="Player(Dial)" unique_id=803248642]
+zoom = Vector2(1.885, 1.885)
+limit_bottom = 300
+limit_smoothed = true
+
+[node name="Timer" type="Timer" parent="Player(Dial)" unique_id=683841712]
+one_shot = true
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Player(Dial)" unique_id=1891627655]
+stream = ExtResource("9_jcnlr")
+pitch_scale = 1.26
+max_distance = 4096.0
+
+[node name="AudioStreamPlayer2D2" type="AudioStreamPlayer2D" parent="Player(Dial)" unique_id=137839503]
+stream = ExtResource("10_5kfcu")
+
+[node name="killzone" parent="." unique_id=1024694439 instance=ExtResource("11_yl73a")]
+position = Vector2(207, 332)
+script = ExtResource("12_xbcdb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="killzone" unique_id=129153972]
+shape = SubResource("WorldBoundaryShape2D_s77qv")
+
+[node name="Spikes" type="AnimatableBody2D" parent="." unique_id=1462929341]
+
+[node name="Sprite2D" type="Sprite2D" parent="Spikes" unique_id=1392813152]
+position = Vector2(462, 112.99999)
+scale = Vector2(2.8399997, 2.8399997)
+texture = ExtResource("13_s77qv")
+
+[node name="Area2D" type="Area2D" parent="Spikes/Sprite2D" unique_id=1650572458]
+script = ExtResource("14_5hnhx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Spikes/Sprite2D/Area2D" unique_id=1983486695]
+position = Vector2(0.1056366, 13.97887)
+shape = SubResource("RectangleShape2D_konxw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Spikes" unique_id=1637718701]
+position = Vector2(462.5, 153)
+shape = SubResource("RectangleShape2D_4au7i")
+
+[connection signal="timeout" from="Player(Dial)/Timer" to="Player(Dial)/HealthBar/TextureProgressBar" method="_on_timer_timeout"]
+[connection signal="body_entered" from="killzone" to="killzone" method="_on_body_entered"]
+[connection signal="body_entered" from="Spikes/Sprite2D/Area2D" to="Spikes/Sprite2D/Area2D" method="_on_body_entered"]

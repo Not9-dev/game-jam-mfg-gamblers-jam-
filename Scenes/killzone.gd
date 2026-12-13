@@ -19,8 +19,8 @@ func _on_body_entered(body: Node2D) -> void:
 	player_dial_.queue_free()
 	texture_progress_bar_2.queue_free()
 	texture_progress_bar_2.visible=false
-	color_rect.visible=true
-	timer.start()
+	#color_rect.visible=true
+	#timer.start()
 
 
 func _on_timer_timeout() -> void:
