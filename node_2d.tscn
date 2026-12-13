@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://buow85sqemnhp"]
+
+[ext_resource type="FontFile" uid="uid://d0l3yix5xe63s" path="res://Assets/dogicapixel.otf" id="1_wtcfe"]
+
+[node name="Node2D" type="Node2D" unique_id=2144118074]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=795663470]
+offset_left = -851.0
+offset_top = -452.00003
+offset_right = -811.0
+offset_bottom = -412.00003
+scale = Vector2(45.85718, 26.527813)
+color = Color(0, 0, 0, 1)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2033156445]
+position = Vector2(46.999992, 26)
+scale = Vector2(35.84, 35.84)
+zoom = Vector2(0.75, 0.75)
+
+[node name="Label" type="Label" parent="." unique_id=483503281]
+offset_left = -600.99994
+offset_top = -34.0
+offset_right = -478.99994
+offset_bottom = -11.0
+scale = Vector2(11.24, 11.24)
+theme_override_fonts/font = ExtResource("1_wtcfe")
+text = "GAME OVER"

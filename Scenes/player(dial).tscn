@@ -106,7 +106,6 @@ animations = [{
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4au7i"]
 radius = 11.0
-height = 28.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_konxw"]
 texture = ExtResource("3_2oube")
@@ -228,7 +227,7 @@ theme_override_fonts/font = ExtResource("15_k1opq")
 text = "CRANK"
 
 [node name="AbilityCooldown" type="Timer" parent="." unique_id=845902949]
-wait_time = 10.0
+wait_time = 8.0
 one_shot = true
 
 [connection signal="timeout" from="TimeSlowingAbilityTimer" to="Panel/Time" method="_on_time_slowing_ability_timer_timeout"]

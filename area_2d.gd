@@ -16,12 +16,4 @@ func _process(delta: float) -> void:
 
 
 func _on_body_entered(body: Node2D) -> void:
-	if Global.extra_health_activated==true:
-		while area_2d.overlaps_body(player_dial_):
-			texture_progress_bar_2.value-=5
-			await(1)
-	elif Global.extra_health_activated==false:
-		while area_2d.overlaps_body(player_dial_):
-			texture_progress_bar.value-=5
-			await(1)
-		
+	pass

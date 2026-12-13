@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://ctgmcrkgq2mrs"]
+
+[ext_resource type="AudioStream" uid="uid://b83am08ijmgt0" path="res://SFX/Theme.mp3" id="1_kkdou"]
+
+[node name="MainMusic" type="AudioStreamPlayer" unique_id=680758468]
+stream = ExtResource("1_kkdou")
+autoplay = true

@@ -11,12 +11,13 @@ config_version=5
 [application]
 
 config/name="Game Jam(MFG Gamblers jam)"
-run/main_scene="uid://c8jgicpjv4f0l"
+run/main_scene="uid://d2ktyyhbg0sat"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 
 [autoload]
 
 Global="*uid://0m0ucug6jkuo"
+MainMusic="*uid://ctgmcrkgq2mrs"
 
 [display]
 

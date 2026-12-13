@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://t57tcrfe8dlf"]
 
 [ext_resource type="Texture2D" uid="uid://ber2jnoni6uhd" path="res://Assets/TilesetCompleteVersion.png" id="1_15wb7"]
+[ext_resource type="Script" uid="uid://cky611arrde1j" path="res://level_2.gd" id="1_jcnlr"]
 [ext_resource type="PackedScene" uid="uid://blc7sl0an02jf" path="res://Scenes/player(dial).tscn" id="2_eoq84"]
 [ext_resource type="Shader" uid="uid://rda22b7mqfdk" path="res://Assets/color_band.gdshader" id="3_yl73a"]
 [ext_resource type="Texture2D" uid="uid://b320qtt3xxmxn" path="res://Assets/Health Bar.png" id="4_xbcdb"]
@@ -11,9 +12,12 @@
 [ext_resource type="AudioStream" uid="uid://dtsvet28pm7u4" path="res://SFX/digital_footstep_snow_1.wav" id="9_jcnlr"]
 [ext_resource type="AudioStream" uid="uid://b2coin1t0i3uc" path="res://SFX/jump_short.wav" id="10_5kfcu"]
 [ext_resource type="PackedScene" uid="uid://citygel7tkov8" path="res://Scenes/killzone.tscn" id="11_yl73a"]
-[ext_resource type="Script" uid="uid://bau8tmffrtny4" path="res://Scenes/killzone.gd" id="12_xbcdb"]
-[ext_resource type="Texture2D" uid="uid://0nam5xeqpgko" path="res://Assets/Spikes.png" id="13_s77qv"]
-[ext_resource type="Script" uid="uid://ciltch2l6nuha" path="res://area_2d.gd" id="14_5hnhx"]
+[ext_resource type="Script" uid="uid://dvqx1eia72rje" path="res://Scenes/killzoneg.gd" id="12_5hnhx"]
+[ext_resource type="Texture2D" uid="uid://bawnswka5rysd" path="res://Assets/MovingPlatform.png" id="13_xbcdb"]
+[ext_resource type="Script" uid="uid://8s1k80axsih8" path="res://Scenes/killzones.gd" id="14_s77qv"]
+[ext_resource type="FontFile" uid="uid://d0l3yix5xe63s" path="res://Assets/dogicapixel.otf" id="15_5hnhx"]
+[ext_resource type="Texture2D" uid="uid://cis5b7ytmqvdu" path="res://Assets/Portal.png" id="16_lvfll"]
+[ext_resource type="Script" uid="uid://fnwbnbe3u55d" path="res://porr.gd" id="17_jcnlr"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_i558w"]
 texture = ExtResource("1_15wb7")
@@ -80,21 +84,175 @@ shader_parameter/edge_softness = 0.1750000083125
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_s77qv"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_konxw"]
-size = Vector2(32.183105, 4.014084)
+[sub_resource type="Animation" id="Animation_6ioyp"]
+resource_name = "Move"
+length = 0.4
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("..:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(826, 230), Vector2(971, 230)]
+}
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_4au7i"]
-size = Vector2(91, 11)
+[sub_resource type="Animation" id="Animation_oovug"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("..:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(964, -121)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_s77qv"]
+_data = {
+&"Move": SubResource("Animation_6ioyp"),
+&"RESET": SubResource("Animation_oovug")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5hnhx"]
+size = Vector2(32, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lvfll"]
+size = Vector2(31.95227, 8.266922)
+
+[sub_resource type="Animation" id="Animation_5hnhx"]
+resource_name = "Moveup"
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("..:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1389.0001, 487), Vector2(1389.0001, 162)]
+}
+
+[sub_resource type="Animation" id="Animation_78pok"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("..:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1693.0001, 418.00003)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_lvfll"]
+_data = {
+&"Moveup": SubResource("Animation_5hnhx"),
+&"RESET": SubResource("Animation_78pok")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_78pok"]
+size = Vector2(32, 8)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_konxw"]
+
+[sub_resource type="Animation" id="Animation_lvfll"]
+resource_name = "Closing2"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(3953, -275), Vector2(3951.0002, 242)]
+}
+
+[sub_resource type="Animation" id="Animation_jcnlr"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(3953, -275)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_5kfcu"]
+_data = {
+&"Closing2": SubResource("Animation_lvfll"),
+&"RESET": SubResource("Animation_jcnlr")
+}
+
+[sub_resource type="Animation" id="Animation_5kfcu"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-4159, 1391)]
+}
+
+[sub_resource type="Animation" id="Animation_i558w"]
+resource_name = "open"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-4200, 222), Vector2(-4150, -454)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_cuxq2"]
+_data = {
+&"RESET": SubResource("Animation_5kfcu"),
+&"open": SubResource("Animation_i558w")
+}
 
 [node name="Level2" type="Node2D" unique_id=1613260454]
+script = ExtResource("1_jcnlr")
 
 [node name="TileMap" type="TileMap" parent="." unique_id=1232839509]
 tile_set = SubResource("TileSet_konxw")
 format = 2
-layer_0/tile_data = PackedInt32Array(131072, 65536, 2, 131073, 65536, 2, 131074, 65536, 2, 131075, 65536, 2, 131076, 65536, 2, 65541, 65536, 2, 65542, 65536, 2, 65543, 131072, 2, 262154, 65536, 2, 262155, 65536, 2, 262156, 65536, 2, 196609, 0, 2, 196610, 0, 2, 196611, 0, 2, 196612, 0, 2, 196608, 131072, 2, 131078, 131072, 2, 131077, 0, 2, 196613, 0, 2, 131079, 0, 2, 196615, 0, 2, 196614, 0, 2)
+layer_0/z_index = 1
+layer_0/tile_data = PackedInt32Array(131072, 65536, 2, 131073, 65536, 2, 131074, 65536, 2, 131075, 65536, 2, 131076, 65536, 2, 65541, 65536, 2, 65542, 65536, 2, 65543, 131072, 2, 262154, 65536, 2, 262155, 65536, 2, 262156, 65536, 2, 196609, 0, 2, 196610, 0, 2, 196611, 0, 2, 196612, 0, 2, 196608, 131072, 2, 131078, 131072, 2, 131077, 0, 2, 196613, 0, 2, 131079, 0, 2, 196615, 0, 2, 196614, 0, 2, 393237, 458752, 0, 393238, 458752, 0, 393239, 458752, 0, 458773, 262144, 2, 458774, 65536, 1, 458775, 262144, 2, 524309, 65536, 1, 524310, 262144, 2, 524311, 262144, 2, 458776, 262144, 2, 393240, 458752, 1, 327702, 131072, 1, 262166, 262144, 1, 196630, 327680, 1, 131094, 327680, 1, 65558, 393216, 1, 327699, 65536, 1, 327700, 65536, 1, 131087, 458752, 0, 196623, 262144, 2, 131088, 458752, 0, 196624, 262144, 2, 262160, 262144, 2, 720921, 0, 0, 720922, 65536, 0, 786457, 196608, 2, 851993, 65536, 0, 851994, 196608, 2, 917530, 196608, 2, 917529, 196608, 2, 786458, 196608, 2, 786459, 0, 1, 786460, 262144, 2, 851996, 262144, 2, 917532, 262144, 2, 917531, 262144, 2, 851995, 65536, 1, 851997, 458752, 0, 851998, 458752, 0, 851999, 458752, 0, 786466, 65536, 2, 852002, 0, 2, 917538, 0, 2, 983074, 0, 2, 1048610, 0, 2, 786467, 65536, 2, 852003, 0, 2, 917539, 131072, 2, 983075, 0, 2, 786468, 65536, 2, 852004, 0, 2, 917540, 0, 2, 983076, 0, 2, 655398, 0, 2, 655399, 0, 2, 655400, 0, 2, 720946, 65536, 2, 786482, 131072, 2, 852018, 0, 2, 720947, 65536, 2, 786483, 0, 2, 852019, 0, 2, 720948, 65536, 2, 786484, 0, 2, 852020, 0, 2, 720956, 458752, 0, 786492, 262144, 2, 852028, 262144, 2, 720957, 458752, 0, 786493, 262144, 2, 852029, 262144, 2, 720958, 458752, 0, 786494, 262144, 2, 852030, 65536, 1, 786495, 458752, 0, 786496, 458752, 0, 327725, 131072, 2, 327726, 0, 2, 393263, 0, 2, 393264, 131072, 2, 458801, 0, 2, 393261, 0, 2, 458797, 0, 2, 393262, 0, 2, 458800, 0, 2, 524336, 0, 2, 589872, 0, 2, 524335, 0, 2, 524337, 0, 2, 589873, 0, 2, 524334, 131072, 2, 589869, 131072, 2, 524333, 0, 2, 458798, 0, 2, 458799, 0, 2, 589870, 0, 2, 589871, 0, 2, 655427, 327680, 2, 720963, 196608, 2, 655431, 0, 2, 720967, 0, 2, 1048648, 0, 2, 1114184, 0, 2, 1245258, 262144, 2, 1310794, 262144, 2, 589899, 262144, 2, 655435, 65536, 1, 1245259, 262144, 2, 1310795, 262144, 2, 983116, 196608, 2, 1048652, 196608, 2, 1245260, 262144, 2, 1310796, 262144, 2, 983117, 196608, 2, 1048653, 196608, 2, 917582, 196608, 2, 983118, 196608, 2, 1048654, 196608, 2, 655428, 196608, 2, 720964, 65536, 0, 655432, 0, 2, 720968, 131072, 2, 1048649, 0, 2, 1114185, 0, 2, 589900, 262144, 2, 655436, 262144, 2, 1245261, 262144, 2, 1310797, 262144, 2, 852047, 196608, 2, 917583, 196608, 2, 983119, 196608, 2, 1048655, 196608, 2, 1245275, 65536, 2, 1310800, 196608, 2, 1376336, 65536, 0, 1441872, 196608, 2, 1507408, 65536, 0, 1572944, 196608, 2, 1310801, 196608, 2, 1376337, 196608, 2, 1441873, 196608, 2, 1507409, 196608, 2, 1572945, 196608, 2, 1310802, 196608, 2, 1376338, 196608, 2, 1441874, 196608, 2, 1507410, 65536, 0, 1310803, 196608, 2, 1376339, 196608, 2, 1441875, 65536, 0, 1310804, 65536, 0, 1376340, 196608, 2, 1441876, 196608, 2, 1310805, 196608, 2, 1376341, 65536, 0, 1441877, 196608, 2, 1310806, 196608, 2, 1376342, 196608, 2, 1441878, 0, 0, 1572946, 196608, 2, 1507411, 196608, 2, 1310807, 196608, 2, 1376343, 196608, 2, 1441879, 196608, 2, 720931, 327680, 2, 786463, 458752, 1, 393265, 327680, 2, 720959, 458752, 1)
 
 [node name="Player(Dial)" parent="." unique_id=1081062516 instance=ExtResource("2_eoq84")]
-position = Vector2(106, 39)
+position = Vector2(234, 3)
 scale = Vector2(1.5999997, 1.5999997)
 
 [node name="HealthBar" type="ProgressBar" parent="Player(Dial)" unique_id=1299308060]
@@ -138,7 +296,7 @@ texture = ExtResource("8_lvfll")
 
 [node name="Camera2D" type="Camera2D" parent="Player(Dial)" unique_id=803248642]
 zoom = Vector2(1.885, 1.885)
-limit_bottom = 300
+limit_bottom = 873
 limit_smoothed = true
 
 [node name="Timer" type="Timer" parent="Player(Dial)" unique_id=683841712]
@@ -153,30 +311,132 @@ max_distance = 4096.0
 stream = ExtResource("10_5kfcu")
 
 [node name="killzone" parent="." unique_id=1024694439 instance=ExtResource("11_yl73a")]
-position = Vector2(207, 332)
-script = ExtResource("12_xbcdb")
+position = Vector2(749, 731)
+script = ExtResource("12_5hnhx")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="killzone" unique_id=129153972]
 shape = SubResource("WorldBoundaryShape2D_s77qv")
 
-[node name="Spikes" type="AnimatableBody2D" parent="." unique_id=1462929341]
+[node name="Platform" type="AnimatableBody2D" parent="." unique_id=699183735]
+z_index = -1
+position = Vector2(964, -121)
+scale = Vector2(1.7310284, 1.7310284)
 
-[node name="Sprite2D" type="Sprite2D" parent="Spikes" unique_id=1392813152]
-position = Vector2(462, 112.99999)
-scale = Vector2(2.8399997, 2.8399997)
-texture = ExtResource("13_s77qv")
+[node name="Sprite2D" type="Sprite2D" parent="Platform" unique_id=379291361]
+texture = ExtResource("13_xbcdb")
 
-[node name="Area2D" type="Area2D" parent="Spikes/Sprite2D" unique_id=1650572458]
-script = ExtResource("14_5hnhx")
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Platform/Sprite2D" unique_id=2080209714]
+libraries/ = SubResource("AnimationLibrary_s77qv")
+autoplay = &"Move"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Spikes/Sprite2D/Area2D" unique_id=1983486695]
-position = Vector2(0.1056366, 13.97887)
-shape = SubResource("RectangleShape2D_konxw")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform" unique_id=1451729984]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_5hnhx")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Spikes" unique_id=1637718701]
-position = Vector2(462.5, 153)
-shape = SubResource("RectangleShape2D_4au7i")
+[node name="killzone" parent="Platform" unique_id=1661022593 instance=ExtResource("11_yl73a")]
+position = Vector2(207, 332)
+script = ExtResource("14_s77qv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform/killzone" unique_id=40139768]
+position = Vector2(-206.80072, -330.93423)
+shape = SubResource("RectangleShape2D_lvfll")
+
+[node name="Label2" type="Label" parent="." unique_id=1670485379]
+z_index = -1
+offset_left = 2511.0
+offset_top = 545.0
+offset_right = 2887.0
+offset_bottom = 627.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("15_5hnhx")
+text = "To get through
+ you must sacrifice
+ 100 health
+(but you only have 100 in total!
+What to do........)"
+
+[node name="Label" type="Label" parent="." unique_id=450285871]
+z_index = -1
+offset_left = 737.0
+offset_top = 105.0
+offset_right = 1077.0
+offset_bottom = 128.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("15_5hnhx")
+text = "The platform kills you here."
+
+[node name="Up Platform" type="AnimatableBody2D" parent="." unique_id=1775847776]
+position = Vector2(1693.0001, 418.00003)
+scale = Vector2(1.7915347, 1.7915347)
+
+[node name="Sprite2D" type="Sprite2D" parent="Up Platform" unique_id=1683781089]
+texture = ExtResource("13_xbcdb")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Up Platform/Sprite2D" unique_id=1617253023]
+libraries/ = SubResource("AnimationLibrary_lvfll")
+autoplay = &"Moveup"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Up Platform" unique_id=2010001859]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_78pok")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1771361126]
+visible = false
+z_index = 1
+offset_left = -323.0
+offset_top = -1024.0
+offset_right = 3953.0
+offset_bottom = 2520.0
+color = Color(0, 0, 0, 1)
+
+[node name="DeathTimer" type="Timer" parent="." unique_id=1478667853]
+one_shot = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1632859615]
+position = Vector2(2928, 584.99994)
+scale = Vector2(1.52, 1.52)
+texture = ExtResource("16_lvfll")
+
+[node name="Area2D" type="Area2D" parent="Sprite2D" unique_id=186150603]
+collision_mask = 2
+script = ExtResource("17_jcnlr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/Area2D" unique_id=424951275]
+position = Vector2(-1.9736842, 0.6579349)
+shape = SubResource("CapsuleShape2D_konxw")
+
+[node name="deathtimer2" type="Timer" parent="." unique_id=1665672115]
+one_shot = true
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=1683539148]
+visible = false
+z_index = 1
+offset_left = 3953.0
+offset_top = -275.0
+offset_right = 3993.0
+offset_bottom = -172.34973
+scale = Vector2(-51.3, 7.424694)
+color = Color(0, 0, 0, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="ColorRect2" unique_id=624613152]
+libraries/ = SubResource("AnimationLibrary_5kfcu")
+
+[node name="ColorRect3" type="ColorRect" parent="." unique_id=1070785059]
+visible = false
+z_index = 1
+offset_left = -4159.0
+offset_top = 1391.0
+offset_right = -4117.825
+offset_bottom = 1684.4495
+scale = Vector2(878.3516, -16.46621)
+color = Color(0, 0, 0, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="ColorRect3" unique_id=381263328]
+libraries/ = SubResource("AnimationLibrary_cuxq2")
 
 [connection signal="timeout" from="Player(Dial)/Timer" to="Player(Dial)/HealthBar/TextureProgressBar" method="_on_timer_timeout"]
 [connection signal="body_entered" from="killzone" to="killzone" method="_on_body_entered"]
-[connection signal="body_entered" from="Spikes/Sprite2D/Area2D" to="Spikes/Sprite2D/Area2D" method="_on_body_entered"]
+[connection signal="body_entered" from="Platform/killzone" to="Platform/killzone" method="_on_body_entered"]
+[connection signal="timeout" from="DeathTimer" to="killzone" method="_on_death_timer_timeout"]
+[connection signal="body_entered" from="Sprite2D/Area2D" to="Sprite2D/Area2D" method="_on_body_entered"]
+[connection signal="timeout" from="deathtimer2" to="Sprite2D/Area2D" method="_on_deathtimer_2_timeout"]

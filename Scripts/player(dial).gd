@@ -19,6 +19,7 @@ func _ready() -> void:
 	Global.SPEED=200
 	Engine.time_scale=1.0
 	Global.extra_health_activated=false
+	Global.allowed_to_move=true
 
 
 func _physics_process(delta: float) -> void:
@@ -81,4 +82,8 @@ func _on_area_2d_mouse_entered() -> void:
 
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
+	pass # Replace with function body.
+
+
+func _on_killzone_body_entered(body: Node2D) -> void:
 	pass # Replace with function body.
