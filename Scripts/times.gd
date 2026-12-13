@@ -7,6 +7,7 @@ extends TextureButton
 @onready var time_slowing_timer: Timer = $"../../TimeSlowingAbilityTimer"
 @onready var panel: Panel = $".."
 @onready var ability_cooldown: Timer = $"../../AbilityCooldown"
+@onready var animated_sprite_2d: AnimatedSprite2D = $"../../AnimatedSprite2D"
 
 
 
@@ -18,6 +19,7 @@ func _on_button_up() -> void:
 
 func _on_pressed() -> void:
 	time_select.play()
+	animated_sprite_2d.play("Crank")
 	Global.allowed_to_move=true
 	panel.visible=false
 	ability_cooldown.start()

@@ -4,6 +4,10 @@ extends TextureButton
 @onready var health_select: AudioStreamPlayer2D = $HealthSelect
 @onready var ability_cooldown: Timer = $"../../AbilityCooldown"
 @onready var panel: Panel = $".."
+@onready var texture_progress_bar: TextureProgressBar = $"../../HealthBar/TextureProgressBar"
+@onready var texture_progress_bar_2: TextureProgressBar = $"../../HealthBar/TextureProgressBar2"
+@onready var animated_sprite_2d: AnimatedSprite2D = $"../../AnimatedSprite2D"
+
 
 
 
@@ -18,6 +22,7 @@ func _on_button_up() -> void:
 
 func _on_pressed() -> void:
 	health_select.play()
+	animated_sprite_2d.play("Crank")
 	Global.allowed_to_move=true
 	panel.visible=false
 	ability_cooldown.start()

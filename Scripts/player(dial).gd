@@ -9,9 +9,16 @@ const JUMP_VELOCITY = -400.0
 @onready var panel: Panel = $Panel
 @onready var speed_timer: Timer = $SpeedUpAbilityTimer
 @onready var ability_cooldown: Timer = $AbilityCooldown
+@onready var texture_progress_bar_2: TextureProgressBar = $HealthBar/TextureProgressBar2
+@onready var texture_progress_bar: TextureProgressBar = $HealthBar/TextureProgressBar
+@onready var audio_stream_player_2d: AudioStreamPlayer2D = $AudioStreamPlayer2D
+@onready var audio_stream_player_2d_2: AudioStreamPlayer2D = $AudioStreamPlayer2D2
 
 
-
+func _ready() -> void:
+	Global.SPEED=200
+	Engine.time_scale=1.0
+	Global.extra_health_activated=false
 
 
 func _physics_process(delta: float) -> void:
@@ -34,7 +41,7 @@ func _physics_process(delta: float) -> void:
 	# Handle jump.
 	if Input.is_action_just_pressed("Jump") and is_on_floor() and Global.allowed_to_move==true:
 		velocity.y = JUMP_VELOCITY
-		
+		audio_stream_player_2d_2.play()
 		
 	if Input.is_action_just_released("Jump"):
 		if velocity.y < 0:
@@ -56,6 +63,11 @@ func _physics_process(delta: float) -> void:
 
 	if direction and Global.allowed_to_move==true:
 		velocity.x = direction * Global.SPEED
+		if audio_stream_player_2d.playing:
+			pass
+		elif is_on_floor():
+			audio_stream_player_2d.play()
+
 
 	else:
 		velocity.x = move_toward(velocity.x, 0, Global.SPEED)
@@ -65,4 +77,8 @@ func _physics_process(delta: float) -> void:
 
 
 func _on_area_2d_mouse_entered() -> void:
+	pass # Replace with function body.
+
+
+func _on_area_2d_body_entered(body: Node2D) -> void:
 	pass # Replace with function body.
